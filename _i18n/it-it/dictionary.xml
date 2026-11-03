@@ -148,7 +148,6 @@
   <block id="2660064e68655415da2628c2ae2f7592" category="cell">Piccolo</block>
   <block id="c74d97b01eae257e44aa9d5bade97baf" category="cell">16</block>
   <block id="7fffe4f81cc10365684f8c3ef5dfc752" category="cell">64 GB</block>
-  <block id="47a5e6e39f64ff5d5dfb25da1aa3f3f2" category="cell">500 GB</block>
   <block id="b7bc1c544eac128f494cbef4dde51844" category="cell">8.000</block>
   <block id="253904cf11e154c1467da791e2916dff" category="cell">1.000 MB/s</block>
   <block id="542a51a19678b099661225e50ca14113" category="cell">1 GbE</block>
@@ -156,19 +155,16 @@
   <block id="87f8a6ab85c9ced3702b4ea641ad4bb5" category="cell">Medio</block>
   <block id="6364d3f0f495b6ab9dcf8d3b5c6e0b01" category="cell">32</block>
   <block id="da41e52384d87f5c6c3e5e945da60a14" category="cell">128 GB</block>
-  <block id="4399cdb8f35c7f54994fbd6ad16ae51d" category="cell">2 TB</block>
   <block id="29ca150c07f43a7c676ecb487e3b8100" category="cell">12.000</block>
   <block id="37b2db17d6593a3788376bf9bb6c1535" category="cell">1.500 MB/s</block>
   <block id="8452946a913c5da5d0753b575bc8e7b6" category="cell">1 miliardo</block>
   <block id="3a69b34ce86dacb205936a8094f6c743" category="cell">Grande</block>
   <block id="26657d5ff9020d2abefe558796b99584" category="cell">96</block>
   <block id="a10c56d6d6012a90b60e77f2248ee70f" category="cell">192 GB</block>
-  <block id="ab4bf7c1be6270d2b6e2a29d2048d9ba" category="cell">6 TB</block>
   <block id="5fd87da18bd5a2e29a0cc852c332a1ba" category="cell">16.000</block>
   <block id="97fcefbae965abf290381c16b678b7ec" category="cell">2.000 MB/s</block>
   <block id="f813d4c41b3987dfffdcc0cea30c64cf" category="cell">10 GbE</block>
   <block id="68c08a4d5037c95bc8fba88bfb68be34" category="cell">3 miliardi</block>
-  <block id="8d13605af92cc217c85c4ad45d6f7c6e" category="admonition">Per tutte le dimensioni di implementazione si consiglia l'utilizzo di SSD NVMe o di altre unità di archiviazione a stato solido. I valori dello spazio su disco in questa tabella si riferiscono esclusivamente allo spazio di archiviazione del volume dati AIDE. Se il sistema operativo, il runtime k3s e i dati AIDE condividono un singolo disco, aggiungi circa 65 GB al valore dello spazio su disco corrispondente alla dimensione scelta. Ad esempio, un'implementazione di piccole dimensioni su un singolo disco richiede circa 565 GB in totale.</block>
   <block id="f8a25fbf01ad745086d3090cb86949e9" category="inline-xref">Configurazioni piccole, medie e grandi</block>
   <block id="5616873f83786e41d208235efcb21dfa" category="list-text">Che cosa determina i consigli per il dimensionamento</block>
   <block id="b3175af68c1f955a338904f52f52c31b" category="list-text">*Numero totale di file e directory*: Il numero totale di oggetti da catalogare è il fattore determinante per i requisiti di elaborazione e archiviazione. Un numero maggiore di oggetti richiede proporzionalmente più memoria, CPU e spazio di archiviazione.</block>
@@ -1085,7 +1081,6 @@
   <block id="62fb94264e63c99b6666c69cf2336fee" category="inline-link-macro">Prerequisiti per la distribuzione di AIDE su un singolo nodo</block>
   <block id="a6dbd43ac79f857e6acf2b98ffe1bdb5" category="paragraph">Ti basta fornire una VM Linux e AI Data Engine esegue automaticamente il provisioning di tutto il resto, incluso k3s. Non devi configurare né gestire Kubernetes. Per la preparazione dell'host, lo spazio su disco e i requisiti del firewall, consulta <block ref="30378152137780b1343abd950399cc99" category="inline-link-macro-rx"></block>.</block>
   <block id="082e9f9f9eac49431c9dd52aa65a3016" category="paragraph">Queste dimensioni rappresentano configurazioni di base consigliate, ottimizzate per una finestra di scansione iniziale di tre o quattro giorni, e non limiti rigidi. Consulta la documentazione <block ref="d9273ec958faaa17b85637984eec7c24" category="inline-xref-macro-rx"></block> per i fattori che determinano questi valori e per informazioni su come scalare oltre tali limiti.</block>
-  <block id="2ef570b365e646b9e4e14ea0f70de151" category="admonition">Usa storage a blocchi, non NFS, per il volume dati di AIDE in un deployment a nodo singolo. Lo storage basato su NFS può causare prestazioni insufficienti.</block>
   <block id="8e03e3677d8c961349ada429230ab481" category="paragraph"><block ref="cbc71e6481fe1bee8d9b47676272cf81" category="inline-xref-macro-rx"></block>Si tratta di valori di riferimento consigliati per una finestra di scansione iniziale di tre o quattro giorni, non limiti rigidi imposti dal software.</block>
   <block id="d87d6d74f181d103fcb7638f69d559ab" category="list-text">Cosa succede se sottodimensioni o superi la dimensione implementata</block>
   <block id="fec4f790c8dff202a3bad5623025c173" category="paragraph">Ogni configurazione è ottimizzata per uno specifico numero di file e una determinata velocità di scansione. Se il tuo ambiente supera i limiti supportati dalla configurazione, potresti riscontrare quanto segue:</block>
@@ -1390,7 +1385,6 @@
   <block id="3a28817f02c31eee865bf9435ed27b5b" category="cell">Da 16 a 96 vCPU, da 64 a 192 GB di RAM</block>
   <block id="e2b4c11471f615af6e4bd33fc57291a3" category="cell">Da 32 a 64 vCPU, da 128 a 256 GB di RAM per nodo</block>
   <block id="8c4aa541ee911e8d80451ef8cc304806" category="cell">Storage</block>
-  <block id="a4e62e78fb44c7bcc4cab6197e7df01e" category="cell">storage a blocchi SSD da 500 GB a 6 TB, da 8.000 a 16.000 IOPS, throughput da 1.000 a 2.000 MB/s</block>
   <block id="70ff3d7c57709db6606f29447ca330d4" category="cell">Capacità totale del cluster da 4 a 24 TB, da 8.000 a 16.000 IOPS per nodo, throughput da 1.000 a 2.000 MB/s per nodo</block>
   <block id="23316bfbb81577bbaa968ba437e38525" category="cell">1 GbE (10 GbE consigliati per Large)</block>
   <block id="f89a3dbc6da2210d010dec2e800d1634" category="cell">Da 1 a 10 GbE</block>
@@ -2455,4 +2449,11 @@
   <block id="ce1ff4929e931e0a9e296c5119ebe35f" category="paragraph">Il Model Context Protocol (MCP) è un open standard che consente ai client di IA di connettersi a fonti di dati e strumenti esterni. AI Data Engine fornisce un server MCP, chiamato Governed Access Gateway, in modo che i client di IA possano interrogare il catalogo dei metadati di AI Data Engine anziché accedere direttamente ai tuoi sistemi di storage.</block>
   <block id="b3f8a213ee90b07430fa6544a953258e" category="list-text">*Invia notifica via email*: Invia una notifica via email ai destinatari che specifichi e ti consente di configurare gli intervalli di notifica.</block>
   <block id="0fc062c582fefae15df8a053a39add04" category="list-text">Seleziona l'azione *Invia notifica via email*, seleziona l'intervallo di notifica e inserisci l'indirizzo email del destinatario.</block>
+  <block id="93350292e2f2688c52973eee60d86c4d" category="cell">565 GB ^1^</block>
+  <block id="911b65193cfad86c49e96387ab377b25" category="cell">2.065 GB ^1^</block>
+  <block id="cc4e0bff936f020bbb53095ddd630797" category="cell">6.065 GB ^1^</block>
+  <block id="d69ec7ac138731ff864db968b49d9267" category="inline-link-macro">spazio su disco nei prerequisiti a nodo singolo</block>
+  <block id="98671823854fbaa022d36d4b45c170b1" category="paragraph">^1^ Il valore del disco è lo spazio libero minimo richiesto quando il sistema operativo, il runtime k3s e i dati AIDE condividono un singolo disco. Include 65 GB per il sistema operativo, k3s, kubelet e i log, oltre al volume di dati AIDE (500 GB per Small, 2.000 GB per Medium e 6.000 GB per Large). Se questi componenti si trovano su dischi separati, vedi <block ref="c8a768aed5d15586e7b257318c3f6542" category="inline-link-macro-rx"></block>.</block>
+  <block id="1d35cbf08d110ca820c6fb072aa6eaad" category="admonition">Per tutte le dimensioni di implementazione si consiglia l'utilizzo di SSD NVMe o di altre unità di archiviazione a stato solido. Usa storage a blocchi, non NFS, per il volume dati di AIDE in un deployment a nodo singolo. Lo storage basato su NFS può causare prestazioni insufficienti.</block>
+  <block id="3921920d773e0773220648a61f30aadd" category="cell">storage a blocchi SSD da 565 GB a 6.065 GB, da 8.000 a 16.000 IOPS, throughput da 1.000 a 2.000 MB/s</block>
 </blocks>

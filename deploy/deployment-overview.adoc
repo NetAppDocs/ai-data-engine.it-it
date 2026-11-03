@@ -56,7 +56,7 @@ Una distribuzione multi-node di AIDE è disponibile in tre dimensioni — Small,
 | Calcolo | Da 16 a 96 vCPU, da 64 a 192 GB di RAM | Da 32 a 64 vCPU, da 128 a 256 GB di RAM per nodo 
 
 
-| Storage | storage a blocchi SSD da 500 GB a 6 TB, da 8.000 a 16.000 IOPS, throughput da 1.000 a 2.000 MB/s | Capacità totale del cluster da 4 a 24 TB, da 8.000 a 16.000 IOPS per nodo, throughput da 1.000 a 2.000 MB/s per nodo 
+| Storage | storage a blocchi SSD da 565 GB a 6.065 GB, da 8.000 a 16.000 IOPS, throughput da 1.000 a 2.000 MB/s | Capacità totale del cluster da 4 a 24 TB, da 8.000 a 16.000 IOPS per nodo, throughput da 1.000 a 2.000 MB/s per nodo 
 
 
 | Rete | 1 GbE (10 GbE consigliati per Large) | Da 1 a 10 GbE 

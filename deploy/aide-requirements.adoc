@@ -228,19 +228,18 @@ Queste dimensioni rappresentano configurazioni di base consigliate, ottimizzate 
 | Dimensione | vCPU | RAM | Disco | IOPS di archiviazione | Throughput dello storage | Rete | Numero approssimativo di file 
 
 
-| Piccolo | 16 | 64 GB | 500 GB | 8.000 | 1.000 MB/s | 1 GbE | 200 milioni 
+| Piccolo | 16 | 64 GB | 565 GB ^1^ | 8.000 | 1.000 MB/s | 1 GbE | 200 milioni 
 
 
-| Medio | 32 | 128 GB | 2 TB | 12.000 | 1.500 MB/s | 1 GbE | 1 miliardo 
+| Medio | 32 | 128 GB | 2.065 GB ^1^ | 12.000 | 1.500 MB/s | 1 GbE | 1 miliardo 
 
 
-| Grande | 96 | 192 GB | 6 TB | 16.000 | 2.000 MB/s | 10 GbE | 3 miliardi 
+| Grande | 96 | 192 GB | 6.065 GB ^1^ | 16.000 | 2.000 MB/s | 10 GbE | 3 miliardi 
 |===
+^1^ Il valore del disco è lo spazio libero minimo richiesto quando il sistema operativo, il runtime k3s e i dati AIDE condividono un singolo disco. Include 65 GB per il sistema operativo, k3s, kubelet e i log, oltre al volume di dati AIDE (500 GB per Small, 2.000 GB per Medium e 6.000 GB per Large). Se questi componenti si trovano su dischi separati, vedi link:single-node-prerequisites.html#single-node-disk-space["spazio su disco nei prerequisiti a nodo singolo"].
 
-NOTE: Per tutte le dimensioni di implementazione si consiglia l'utilizzo di SSD NVMe o di altre unità di archiviazione a stato solido. I valori dello spazio su disco in questa tabella si riferiscono esclusivamente allo spazio di archiviazione del volume dati AIDE. Se il sistema operativo, il runtime k3s e i dati AIDE condividono un singolo disco, aggiungi circa 65 GB al valore dello spazio su disco corrispondente alla dimensione scelta. Ad esempio, un'implementazione di piccole dimensioni su un singolo disco richiede circa 565 GB in totale.
 
-
-NOTE: Usa storage a blocchi, non NFS, per il volume dati di AIDE in un deployment a nodo singolo. Lo storage basato su NFS può causare prestazioni insufficienti.
+NOTE: Per tutte le dimensioni di implementazione si consiglia l'utilizzo di SSD NVMe o di altre unità di archiviazione a stato solido. Usa storage a blocchi, non NFS, per il volume dati di AIDE in un deployment a nodo singolo. Lo storage basato su NFS può causare prestazioni insufficienti.
 
 
 
