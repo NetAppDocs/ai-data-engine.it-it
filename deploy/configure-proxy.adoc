@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: deploy/configure-proxy.html 
-keywords: proxy, outbound proxy, forward proxy, HTTPS proxy, proxy certificate, proxy authentication, install, proxy host, proxy port, allowlist, CONNECT, installer download, container runtime 
+keywords: proxy, outbound proxy, forward proxy, HTTPS proxy, TLS inspection, TLS-inspecting proxy, proxy certificate, proxy authentication, install, proxy host, proxy port, allowlist, CONNECT, installer download, container runtime 
 summary: Scopri come AI Data Engine funziona con un forward proxy e quali tipi di proxy e parametri supporta. 
 ---
 = Scopri di più sui proxy per AI Data Engine
@@ -13,7 +13,7 @@ summary: Scopri come AI Data Engine funziona con un forward proxy e quali tipi d
 [role="lead"]
 Se l'host o il cluster AI Data Engine (AIDE) non riesce a raggiungere direttamente Internet, configura un forward proxy in modo che il programma di installazione e AI Data Engine possano scaricare i componenti, recuperare le immagini dei container e registrarsi a NetApp Console. Le opzioni del proxy sono le stesse sia per le implementazioni a nodo singolo che per quelle a più nodi. I passaggi per preparare ed eseguire l'installazione sono diversi, quindi ogni tipo di implementazione ha il proprio flusso di lavoro.
 
-Le impostazioni del proxy si applicano solo al runtime k3s e AI Data Engine, non al sistema host.
+Il programma di installazione non configura il proxy per altri software sull'host, come il gestore di pacchetti. Per una distribuzione a nodo singolo, il programma di installazione configura il proxy per k3s e AI Data Engine e aggiunge il certificato CA che fornisci con `--proxy-ca-cert` all'archivio attendibile dell'host. Per una distribuzione multi-nodo, il programma di installazione configura solo i carichi di lavoro di AI Data Engine. Configuri il proxy del runtime del container e l'attendibilità del certificato su ciascun nodo.
 
 
 
@@ -22,7 +22,7 @@ Le impostazioni del proxy si applicano solo al runtime k3s e AI Data Engine, non
 
 Ogni tipo di implementazione ha un proprio argomento con la procedura completa, dalla preparazione dell'ambiente all'esecuzione del programma di installazione.
 
-* link:deploy-aide-single-node-proxy.html["Distribuisci AI Data Engine come implementazione a nodo singolo con un proxy"]: Il programma di installazione configura il proxy per il runtime k3s e per AI Data Engine, incluso il relativo trust store.
+* link:deploy-aide-single-node-proxy.html["Distribuisci AI Data Engine come implementazione a nodo singolo con un proxy"]: Il programma di installazione configura il proxy per il runtime k3s e per AI Data Engine e aggiunge il certificato CA che fornisci agli archivi di attendibilità.
 * link:deploy-aide-multi-node-proxy.html["Distribuisci AI Data Engine come implementazione multi-node con un proxy"]: Prima di eseguire il programma di installazione, devi configurare il proxy di runtime del container e l'attendibilità del certificato CA su ogni nodo.
 
 
@@ -58,11 +58,35 @@ Il traffico sulla tua rete si connette direttamente e deve rimanere raggiungibil
 
 
 | forward proxy HTTPS | AI Data Engine si connette al proxy tramite TLS. Se il certificato del proxy è stato firmato da un'autorità di certificazione (CA) privata, devi fornire il certificato della CA. | Nessuna, oppure autenticazione di base HTTP (nome utente e password) 
+
+
+| proxy con ispezione TLS | Il proxy decrittografa il traffico HTTPS e firma nuovamente il certificato di ciascuna destinazione con la propria CA di ispezione. Imposta  `--proxy-type t` e fornisci il certificato della CA di ispezione con  `--proxy-ca-cert`. Il proxy può rimanere in ascolto su HTTP o HTTPS. | Nessuna, oppure autenticazione di base HTTP (nome utente e password) 
 |===
 Puoi indirizzare il proxy tramite host name o indirizzo IPv4.
 
 
-IMPORTANT: AI Data Engine supporta i forward proxy standard che incapsulano le connessioni con HTTP `CONNECT`, comprese le destinazioni HTTPS. Se il proxy ispeziona il traffico TLS, escludi dall'ispezione gli endpoint in link:aide-requirements.html#outbound-internet-access["Accesso Internet outbound"], incluso l'host di download del programma di installazione. I proxy che ispezionano il traffico TLS e alcune altre funzionalità del proxy non sono supportati. Vedi link:../release-notes/known-limitations.html["Limitazioni note"].
+
+[[supported-proxy-types]]
+== Tipi di proxy supportati
+
+AI Data Engine supporta due tipi di proxy. Imposta il tipo con `--proxy-type`.
+
+[cols="2,3,3"]
+|===
+|  | Forward proxy normale (`r`) | proxy con ispezione TLS (`t`) 
+
+
+| Come gestisce il traffico HTTPS | Instrada in tunnel le connessioni con HTTP `CONNECT`e non modifica i certificati di destinazione. | Decifra il traffico HTTPS e firma nuovamente il certificato di ogni destinazione con la CA di ispezione del proxy. 
+
+
+| `--proxy-ca-cert` | Necessario solo se il proxy stesso utilizza HTTPS e il suo certificato è firmato da una CA privata. | Obbligatorio. Fornisci il certificato CA che il proxy utilizza per l'ispezione. Se lo ometti, il programma di installazione rifiuta il comando prima ancora di stabilire qualsiasi connessione di rete. 
+
+
+| `--proxy-type` | `r` (predefinito) | `t` 
+|===
+Un proxy con ispezione TLS è diverso da un proxy HTTPS. Un proxy HTTPS è un proxy a cui ti connetti tramite TLS (`--proxy-scheme https`). Un proxy con ispezione TLS è un proxy che rifirma i certificati delle destinazioni che raggiungi attraverso di esso. Un proxy con ispezione TLS può usare entrambi gli schemi.
+
+Alcune altre funzionalità proxy non sono supportate. Vedi link:../release-notes/known-limitations.html["Limitazioni note"].
 
 Il programma di installazione utilizza un proxy per ogni destinazione Internet e per ogni componente di AI Data Engine. Le impostazioni del proxy vengono configurate durante l'installazione.
 
@@ -86,7 +110,17 @@ Il programma di installazione utilizza un proxy per ogni destinazione Internet e
 | `--proxy-scheme <http|https>` | `https` | Protocollo utilizzato per connetterti al proxy server stesso. Questo non è lo schema delle destinazioni raggiunte dal proxy. La maggior parte dei forward proxy è in ascolto su HTTP standard, quindi passa `--proxy-scheme http` per questi. 
 
 
-| `--proxy-ca-cert <path>` | Nessuno | Percorso di un file PEM o di una directory piatta di `.crt` e `.pem` file che contiene il certificato CA che ha firmato il certificato del proxy. Il programma di installazione legge una directory senza accedere ricorsivamente alle sottodirectory e unisce i file in un unico bundle. Necessario per un proxy HTTPS il cui certificato è firmato da una CA privata. Non utilizzato con un proxy HTTP. 
+| `--proxy-ca-cert <path>` | Nessuno  a| 
+Percorso di un file PEM o di una directory piatta di `.crt` e `.pem` file, che contiene il certificato CA per il proxy. Il programma di installazione legge una directory senza accedere in modo ricorsivo alle sottodirectory e unisce i file in un unico bundle.
+
+Ciò è necessario quando:
+
+* Usi un proxy HTTPS il cui certificato è firmato da una CA privata. Fornisci il certificato della CA che ha firmato il certificato del proxy.
+* Usi un proxy con ispezione TLS (`--proxy-type t`). Fornisci il certificato CA che il proxy usa per l'ispezione.
+
+
+Non specificarlo per un normale proxy (`--proxy-type r`) a cui ti connetti tramite HTTP (`--proxy-scheme http`). Non c'è alcun certificato proxy da verificare, quindi il programma di installazione non utilizza il certificato CA.
+
 
 
 | `--proxy-user <user>` | Nessuno | Nome utente per autenticazione di base. Con un proxy HTTP, il programma di installazione avverte che le credenziali vengono trasmesse al proxy senza crittografia. Richiede una password, fornita con  `--proxy-password-file` o inserita al prompt. 
@@ -95,7 +129,7 @@ Il programma di installazione utilizza un proxy per ogni destinazione Internet e
 | `--proxy-password-file <path>` | Nessuno | Percorso di un file locale che contiene solo la password del proxy, con autorizzazioni impostate su `0600` o `0400`. Se lo ometti, il programma di installazione ti chiede la password tramite input nascosto. 
 
 
-| `--proxy-type <r>` | `r` | Tipo di proxy. `r` È un normale forward proxy ed è quello predefinito. Non modificarlo. I proxy con ispezione TLS non sono supportati. 
+| `--proxy-type <r|t>` | `r` | Tipo di proxy. `r` è un normale forward proxy ed è l'impostazione predefinita. `t` è un proxy con ispezione TLS, che firma nuovamente il certificato di ogni destinazione. Con `t`, devi specificare anche `--proxy-ca-cert`. 
 
 
 | `--no-proxy` | — | Disabilita esplicitamente la configurazione del proxy e salta le richieste del proxy. Utilizzalo solo quando l'host ha accesso diretto a Internet. 

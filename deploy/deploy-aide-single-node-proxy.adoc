@@ -38,6 +38,7 @@ Per i tipi di proxy supportati e il riferimento completo dei parametri, vedi lin
 * Hai configurato il tuo proxy per consentire gli endpoint in link:aide-requirements.html#outbound-internet-access["Accesso Internet outbound"].
 * Conosci l'host del proxy, la porta e lo schema (`http` o `https`). Se il proxy richiede autenticazione, conosci anche il nome utente e la password.
 * Se utilizzi un proxy HTTPS con un certificato firmato privatamente, hai il certificato CA come file PEM oppure una directory semplice di `.crt` e `.pem` file sull'host di destinazione.
+* Se usi un proxy con ispezione TLS, devi avere il certificato della CA di ispezione nello stesso formato sull'host di destinazione. Il programma di installazione lo richiede.
 
 
 
@@ -48,14 +49,14 @@ NOTE: Usa il programma di installazione solo per la prima installazione di AIDE.
 [[what-the-installer-configures]]
 == Cosa configura il programma di installazione
 
-In una distribuzione a nodo singolo, AI Data Engine è proprietario della VM su cui viene installato. Il programma di installazione configura il runtime k3s e AI Data Engine per il proxy. Non modifica la configurazione del proxy dell'host, come i gestori di pacchetti del sistema operativo. Il programma di installazione esegue le seguenti operazioni:
+In una distribuzione a nodo singolo, AI Data Engine gestisce la VM su cui viene installato. Il programma di installazione configura il runtime k3s e AI Data Engine per il proxy. Non modifica la configurazione del proxy di altri software sull'host, come i gestori di pacchetti del sistema operativo. Il programma di installazione esegue le seguenti operazioni:
 
 * Scarica lo script di installazione e il binario di k3s tramite il proxy. Non fornisce a k3s o al kubelet un proxy a livello di sistema.
 * Configura il container runtime di k3s per scaricare le immagini tramite il proxy.
-* Aggiunge il certificato CA che fornisci con `--proxy-ca-cert`all'archivio attendibile di AI Data Engine.
+* Aggiunge il certificato CA che fornisci con `--proxy-ca-cert` all'archivio attendibile dell'host e all'archivio attendibile di AI Data Engine.
 
 
-Non configuri il container runtime di k3s né il trust store.
+Non devi configurare il container runtime di k3s. Devi solo fornire il certificato CA e il programma di installazione lo aggiunge agli archivi di certificati attendibili.
 
 
 
@@ -206,10 +207,10 @@ Quando esegui il comando di installazione in un terminale senza `--proxy-host` o
 | Porta del proxy | Inserisci la porta proxy. Il valore predefinito è `443` per HTTPS e `80` per HTTP. 
 
 
-| Tipo di proxy | Premi Invio per accettare l'impostazione predefinita. 
+| Tipo di proxy | Inserisci  `r` per un normale forward proxy oppure  `t` per un proxy con ispezione TLS. Premi Invio per accettare l'impostazione predefinita,  `r`. 
 
 
-| Certificato CA per il certificato del proxy stesso (solo HTTPS, facoltativo) | Inserisci il percorso del file o della directory della CA. Premi Invio se il certificato proxy è stato firmato da una CA pubblica. 
+| Certificato CA per il certificato del proxy stesso (solo HTTPS, facoltativo) | Inserisci il percorso del file o della directory della CA. Premi Invio se una CA pubblica ha firmato il certificato proxy. Per un proxy con ispezione TLS, inserisci il percorso del certificato CA di ispezione richiesto. 
 
 
 | Il proxy richiede un nome utente e una password? (s/N) | In caso affermativo, inserisci il nome utente e poi la password due volte. L'installer non visualizza la password. 
@@ -248,6 +249,15 @@ Se il comando contiene `--no-proxy`, rimuovilo. Mantieni tutti gli altri paramet
 --proxy-port 8443 \
 --proxy-scheme https \
 --proxy-ca-cert /root/proxy-ca.pem
+----
+.proxy con ispezione TLS
+[source, bash]
+----
+--proxy-host proxy.example.com \
+--proxy-port 3128 \
+--proxy-scheme http \
+--proxy-type t \
+--proxy-ca-cert /root/inspection-ca.pem
 ----
 * Se il tuo proxy non richiede autenticazione, ometti `--proxy-user` e `--proxy-password-file`.
 * Se specifichi `--proxy-user` senza `--proxy-password-file`, il programma di installazione ti chiede la password quando lo esegui da un terminale.
