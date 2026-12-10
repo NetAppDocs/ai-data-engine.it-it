@@ -20,7 +20,10 @@ Al termine, comunica i valori che registri all'amministratore di AI Data Engine,
 [[before-you-begin]]
 == Prima di iniziare
 
-* Hai un tenant Microsoft Entra ID e un ruolo che ti consente di registrare applicazioni e concedere il consenso in quel tenant, ad esempio Application Administrator o Cloud Application Administrator.
+
+NOTE: AIDE supporta attualmente solo Microsoft Entra ID nel cloud pubblico (commerciale) di Azure, che si autentica tramite  `\https://login.microsoftonline.com/`.
+
+* Hai un tenant Microsoft Entra ID nel cloud pubblico (commerciale) di Azure e un ruolo che ti consente di registrare applicazioni e concedere il consenso in quel tenant, ad esempio Application Administrator o Cloud Application Administrator.
 * Hai l'host name del cluster AIDE che l'amministratore di AI Data Engine ha configurato in link:prepare-mcp-host.html["Prepara l'host MCP"]. L'host name deve trovarsi in un dominio DNS registrato verificato nel tuo tenant Entra ID.
 
 

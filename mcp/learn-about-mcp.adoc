@@ -77,7 +77,7 @@ L'accesso è consentito solo a livello di raccolta. Non puoi concedere l'accesso
 [[how-ai-clients-sign-in]]
 == Come accedono i client AI
 
-Microsoft Entra ID autentica gli utenti. Il server MCP di AI Data Engine non emette mai token e non conserva alcun segreto. Si limita a convalidare i token emessi dal tuo tenant Entra ID.
+Microsoft Entra ID autentica gli utenti. Il server MCP di AI Data Engine non emette mai token e non conserva alcun segreto. Convalida solo i token emessi dal tuo tenant Entra ID. AIDE supporta solo Microsoft Entra ID nel cloud pubblico (commerciale) di Azure, che autentica tramite `\https://login.microsoftonline.com/`.
 
 Quando un utente si connette a un client AI, accade quanto segue:
 

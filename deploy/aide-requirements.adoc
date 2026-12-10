@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: deploy/aide-requirements.html 
-keywords: requirements, prerequisites, networking, ports, vm, kubernetes, sizing, flexible sizing, scaling, capacity planning 
-summary: Verifica i requisiti di infrastruttura e rete prima di implementare AI Data Engine. 
+keywords: requirements, prerequisites, networking, ports, vm, kubernetes, sizing, flexible sizing, scaling, capacity planning, cpu, x86-64-v3, vmware, vm compatibility, hardware version, evc 
+summary: 'Prima di implementare AI Data Engine, verifica i requisiti dell"infrastruttura, della CPU e della rete.' 
 ---
 = Requisiti di AI Data Engine
 :allow-uri-read: 
@@ -11,7 +11,7 @@ summary: Verifica i requisiti di infrastruttura e rete prima di implementare AI 
 
 
 [role="lead"]
-Prima di implementare AI Data Engine (AIDE), verifica i requisiti di rete, Kubernetes, dimensionamento e sistema operativo per il tuo ambiente. Per un'implementazione a nodo singolo, ti basta fornire una VM Linux e AI Data Engine esegue automaticamente il provisioning di tutto il resto. Per un'implementazione multi-node, usa il tuo cluster Kubernetes.
+Prima di implementare AI Data Engine (AIDE), verifica i requisiti di rete, Kubernetes, CPU, dimensionamento e sistema operativo per il tuo ambiente. Per un'implementazione a nodo singolo, devi solo fornire una VM Linux e AI Data Engine esegue automaticamente il provisioning di tutto il resto. Per un'implementazione multi-node, devi usare il tuo cluster Kubernetes.
 
 
 
@@ -135,7 +135,7 @@ Per un'installazione online, devi poter raggiungere i seguenti endpoint. Se una 
 | `\https://support.compliance.api.bluexp.netapp.com` | Streaming di log e metriche | AI Data Engine | Entrambi 
 
 
-| `\https://login.microsoftonline.com` | Necessario solo se usi l'accesso AI governato (MCP). Rilevamento del tenant Microsoft Entra ID e recupero della chiave di firma. | AI Data Engine | Entrambi 
+| `\https://login.microsoftonline.com` | Necessario solo se utilizzi l'accesso AI governato (MCP). Rilevamento del tenant Microsoft Entra ID e recupero della chiave di firma. AIDE supporta solo Microsoft Entra ID nel cloud pubblico (commerciale) di Azure. | AI Data Engine | Entrambi 
 
 
 | `\https://d13jb5dapseb36.cloudfront.net` | CloudFront CDN per gli script di installazione | Programma di installazione | Entrambi 
@@ -208,6 +208,57 @@ AI Data Engine supporta solo le distribuzioni e le versioni elencate in questa t
 
 | AIDE multinodo | Azure Kubernetes Service (AKS) | v1.34 a v1.36 | Fornisci il cluster, che può essere condiviso o dedicato. 
 |===
+
+
+[[cpu-requirements]]
+== Requisiti CPU
+
+Prima dell'installazione, verifica la compatibilità della CPU. Il programma di installazione non controlla la CPU.
+
+La CPU host, o la CPU virtuale esposta da una VM, deve supportare il livello di microarchitettura x86-64-v3. Questo livello richiede AVX, AVX2, BMI1, BMI2, FMA, F16C, LZCNT (`abm`), MOVBE e XSAVE. In generale, ciò significa Intel Haswell o versioni successive, oppure AMD Excavator o Zen e versioni successive.
+
+
+
+[[verify-x86-64-v3-support]]
+[[verify-cpu]]
+=== Verifica il supporto per x86-64-v3
+
+Prima dell'installazione, esegui uno dei seguenti controlli sull'host a nodo singolo o su ogni nodo in un'implementazione multi-nodo.
+
+* Verifica i livelli supportati dal sistema:
++
+[source, bash]
+----
+/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --help | grep x86-64-v
+----
++
+Su RHEL, usa `/lib64/ld-linux-x86-64.so.2`. L'output deve includere `x86-64-v3 (supported, searched)`.
+
+* Controlla i flag della CPU:
++
+[source, bash]
+----
+for f in avx avx2 bmi1 bmi2 f16c fma abm movbe xsave; do
+  grep -qw "$f" /proc/cpuinfo && echo "$f: yes" || echo "$f: MISSING"
+done
+----
++
+Ogni bandiera deve mostrare `yes`.
+
+
+
+
+
+[[vmware-vm-compatibility]]
+[[vmware-compatibility]]
+=== Compatibilità delle VMware VM
+
+Su VMware vSphere, una vecchia versione di compatibilità della VM (hardware virtuale) può nascondere al guest le funzionalità della CPU richieste, anche quando la CPU fisica e la modalità Enhanced vMotion Compatibility (EVC) del cluster le supportano. Ad esempio, la versione hardware 10 (ESXi 5.5 e successive) nasconde `bmi2` e `abm`. Il riavvio del guest non cambia questa situazione.
+
+* Imposta la compatibilità della macchina virtuale su ESXi 8.0 e versioni successive.
+* Assicurati che la modalità EVC del cluster o per singola VM non mascheri le funzionalità x86-64-v3. L'impostazione EVC per singola VM è disponibile solo con la versione hardware 14 e successive.
+
+
 
 
 [[aide-single-node-deployment-requirements]]

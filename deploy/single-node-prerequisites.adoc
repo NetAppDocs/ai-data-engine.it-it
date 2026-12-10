@@ -13,7 +13,7 @@ summary: 'Prepara una VM Linux per una distribuzione AIDE a nodo singolo verific
 [role="lead"]
 Per una distribuzione a nodo singolo di AI Data Engine (AIDE), devi fornire una VM Linux. Il programma di installazione installa k3s, utilizza lo storage locale hostPath per il volume di configurazione di AIDE e configura i parametri del kernel, le directory host e le risorse Kubernetes. Prepara la VM verificando accesso e strumenti, spazio libero su disco, regole del firewall e pacchetti del sistema operativo prima di eseguire il comando di installazione.
 
-La tua VM deve soddisfare i requisiti nelle sezioni seguenti prima di eseguire il comando di installazione. Per il dimensionamento della VM, i sistemi operativi supportati e le porte di rete, consulta link:aide-requirements.html["Requisiti AIDE"].
+La tua macchina virtuale deve soddisfare i requisiti indicati nelle sezioni seguenti prima di eseguire il comando di installazione. Per informazioni su dimensioni della macchina virtuale, CPU, sistemi operativi supportati e porte di rete, consulta link:aide-requirements.html["Requisiti AIDE"].
 
 
 

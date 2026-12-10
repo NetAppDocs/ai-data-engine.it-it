@@ -28,7 +28,7 @@ IMPORTANT: Se i nodi del cluster o l'host di installazione raggiungono Internet 
 * Il tuo cluster Kubernetes soddisfa i prerequisiti multi-node descritti in link:multi-node-prerequisites.html["Prerequisiti per la distribuzione multi-node di AIDE"] e link:aide-requirements.html["Requisiti AIDE"].
 * Il `aide` namespace esiste sul cluster prima di eseguire il comando di installazione.
 * I nodi che pianificano i carichi di lavoro di AI Data Engine hanno le etichette dei nodi descritte in link:multi-node-prerequisites.html#node-labels["Etichette dei nodi"].
-* Una StorageClass configurata (nome predefinito: `aide-sc`) è disponibile sul cluster e viene utilizzata per i servizi di supporto stateful di AIDE.
+* Una StorageClass configurata (nome predefinito: `aide-sc`) è disponibile sul cluster e viene utilizzata per i servizi di supporto con stato in AIDE.
 
 
 *Storage e NetApp Console*

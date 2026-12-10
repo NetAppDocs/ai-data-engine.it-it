@@ -13,7 +13,7 @@ summary: 'Prepara il tuo cluster Kubernetes, l"host di installazione, i nodi, il
 [role="lead"]
 Per una distribuzione multi-node di AI Data Engine (AIDE), devi usare il tuo cluster Kubernetes. Il programma di installazione distribuisce AI Data Engine sul tuo cluster esistente e non lo sottopone a provisioning né lo gestisce. Prepara il cluster, i nodi, lo storage e l'host del programma di installazione prima di eseguire il comando di installazione.
 
-Il tuo ambiente deve soddisfare i requisiti indicati nelle sezioni seguenti prima di eseguire il comando di installazione. Per informazioni sul dimensionamento dei nodi, le versioni di Kubernetes supportate e le porte di rete, consulta link:aide-requirements.html["Requisiti AIDE"].
+Il tuo ambiente deve soddisfare i requisiti indicati nelle sezioni seguenti prima di eseguire il comando di installazione. Per informazioni su dimensioni dei nodi, CPU, versioni di Kubernetes supportate e porte di rete, consulta link:aide-requirements.html["Requisiti AIDE"].
 
 
 

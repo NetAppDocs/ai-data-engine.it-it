@@ -20,6 +20,9 @@ L'accesso governato all'AI utilizza Entra ID per autenticare gli utenti e gli am
 [[before-you-begin]]
 == Prima di iniziare
 
+
+NOTE: AIDE supporta attualmente solo Microsoft Entra ID nel cloud pubblico (commerciale) di Azure, che si autentica tramite  `\https://login.microsoftonline.com/`.
+
 * Devi avere il ruolo di amministratore di _AI Data Engine_.
 * AI Data Engine è distribuito e ha analizzato almeno una fonte di dati. Fai riferimento a link:../data-sources/connect-data-source.html["Connetti una origine dati"].
 * L'host name del cluster AIDE è configurato in un dominio DNS registrato e verificato nel tuo tenant Entra ID. Consulta link:prepare-mcp-host.html["Prepara l'host MCP"].
